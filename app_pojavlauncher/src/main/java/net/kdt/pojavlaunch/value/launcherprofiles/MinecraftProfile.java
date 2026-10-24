@@ -23,6 +23,8 @@ public class MinecraftProfile {
 	public boolean useANGLE;
 	public String controlFile;
 	public MinecraftResolution[] resolution;
+	/** pack.toml of a packwiz pack synced into gameDir before every launch; null for a plain profile. */
+	public String packwizUrl;
 
 
 	public static MinecraftProfile createTemplate(){
@@ -57,5 +59,6 @@ public class MinecraftProfile {
 		controlFile = profile.controlFile;
 		resolution = profile.resolution;
 		useANGLE = profile.useANGLE;
+		packwizUrl = profile.packwizUrl;
 	}
 }
