@@ -21,12 +21,16 @@ Amethyst team. Everything below the line is the upstream README.
   player changed them, worlds and options stay. The profile follows the pack's Minecraft and mod loader version. A
   failed sync names the file and URL, offers its log for sharing, and lets you play the installed version when
   offline. The log of the last sync is `<instance>/.packwiz/last-sync.log`.
-- **Links.** A link (or the QR code of one) opens in the launcher and always asks before changing anything:
-  - `amethyst://profile/import?url=<pack.toml URL>[&name=<profile name>][&icon=<png URL>][&ram=<MB>]` adds a profile
-    for the pack and selects it (an existing profile of the same pack is selected instead); `ram` is the profile's own
-    Java heap;
-  - `amethyst://profile/update?url=<new pack.toml URL>[&from=<old URL>][&name=<profile name>]` points a pack profile
-    at another URL, keeping its worlds and settings.
+- **Links.** A link (or the QR code of one) opens in the launcher and always asks before changing anything, in a short
+  table of what it sets:
+  - `amethyst://profile/import?url=<pack.toml URL>[&name=<profile name>][&icon=<png URL>][&ram=<MB>][&renderer=<id>]
+    [&control=<layout URL>][&java=<runtime>]` adds a profile for the pack and selects it. A profile with the same pack
+    URL is updated after confirming what the link changes, else it is selected without a question. The pack decides what the game is: Minecraft, the loader, the
+    mods and the configs. The parameters only decide how it runs on this device, so none of them can change the versions;
+  - `control` is the URL of a `.json` control layout: it is checked, saved as `link-<name>` once confirmed, and refreshed
+    by the same link later. The player's own layouts are never overwritten;
+  - no link writes a launcher setting;
+  - a release build takes https links only: a pack brings code to the device. The debug build also takes http for tests;
   - the debug build uses `amethyst-debug://`, so it never competes with a release build for a link.
 - **Memory per profile.** "Memory (MB)" in the profile editor overrides the global setting for that profile.
 - **Adding a pack by hand.** "Create packwiz pack profile (URL)" in the new profile list asks for the `pack.toml` URL
