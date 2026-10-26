@@ -7,12 +7,16 @@ Amethyst team. Everything below the line is the upstream README.
 
 ## Download
 
-**[Latest release](https://github.com/andras-tim/Amethyst-Android/releases/latest)** → `amethyst-dras-<version>.apk`.
+**[Latest release](https://github.com/andras-tim/Amethyst-Android/releases/latest)** → `amethyst-dras-<version>.apk`
+(e.g. `amethyst-dras-1.1.7-dras.13.apk`).
 
 - It installs next to an official Amethyst: own application ID `hu.dras.amethyst`, name "Amethyst::Dras".
 - Update by installing a newer release over it; the data stays (every release is signed with the same key,
   certificate SHA-256 `29:6E:B0:B2:F9:FD:3E:EA:8D:26:07:F0:C0:B9:5D:A8:21:0E:75:40:E5:00:08:86:1C:3D:3A:A4:DE:46:D7:64`).
 - Java 17 and Java 8 are inside the APK for arm64 phones; other devices download them on first use, as upstream does.
+- Every release also carries `amethyst-dras-debug-<version>.apk`, the debug build of the same commit, for testing. It
+  is a separate app next to the release one (`hu.dras.amethyst.debug`, "Amethyst::Dras (debug)", its own data and
+  `amethyst-debug://` links), signed with the public debug key. `SHA256SUMS` covers both APKs.
 
 ## What the fork adds
 
