@@ -5,13 +5,18 @@ import static android.content.Context.INPUT_METHOD_SERVICE;
 
 import android.content.Context;
 import android.text.Editable;
+import android.text.InputType;
 import android.text.Selection;
 import android.util.AttributeSet;
 import android.view.KeyEvent;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
 import android.view.inputmethod.InputMethodManager;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 
 import net.kdt.pojavlaunch.MinecraftGLSurface;
 import net.kdt.pojavlaunch.R;
@@ -37,6 +42,26 @@ public class TouchCharInput extends androidx.appcompat.widget.AppCompatEditText 
 
     private boolean mIsDoingInternalChanges = false;
     private CharacterSenderStrategy mCharacterSender;
+    private boolean mGameKeys = false;
+
+    /** The soft keyboard works as a PC keyboard: key presses with their characters, see GameKeyInputConnection. */
+    public void enableGameKeys() {
+        mGameKeys = true;
+    }
+
+    @Override
+    public InputConnection onCreateInputConnection(EditorInfo outAttrs) {
+        if (!mGameKeys) return super.onCreateInputConnection(outAttrs);
+        // No text field: the keyboard sends plain keys, without automatic capitals, suggestions or composing
+        outAttrs.inputType = InputType.TYPE_NULL;
+        outAttrs.imeOptions = EditorInfo.IME_FLAG_NO_FULLSCREEN | EditorInfo.IME_FLAG_NO_EXTRACT_UI
+                | EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING;
+        return new GameKeyInputConnection(this);
+    }
+
+    private InputMethodManager getInputMethodManager() {
+        return (InputMethodManager) getContext().getSystemService(INPUT_METHOD_SERVICE);
+    }
 
     /**
      * When we change from app to app, the keyboard gets disabled.
@@ -65,7 +90,8 @@ public class TouchCharInput extends androidx.appcompat.widget.AppCompatEditText 
      * Toggle on and off the soft keyboard, depending of the state
      */
     public void switchKeyboardState(){
-        if(hasFocus()){
+        // A keyboard closed by its own button leaves the focus here: the next press opens it again
+        if(hasFocus() && isKeyboardShown()){
             clear();
             disable();
         }else{
@@ -96,13 +122,34 @@ public class TouchCharInput extends androidx.appcompat.widget.AppCompatEditText 
             SDLActivity.enableSDLEditKeyboard();
             return;
         }
-        // Allow, regardless of whether or not a hardware keyboard is declared
-        InputMethodManager imm = (InputMethodManager) getContext().getSystemService(INPUT_METHOD_SERVICE);
-        imm.showSoftInput(this, InputMethodManager.SHOW_IMPLICIT);
         setEnabled(true);
         setFocusable(true);
         setVisibility(VISIBLE);
         requestFocus();
+        showKeyboard(0);
+    }
+
+    /**
+     * Only the view the input method serves can show the keyboard, and a new focus reaches the input method
+     * asynchronously: retry until it accepts. Upstream asked before taking the focus, which failed every time.
+     */
+    private void showKeyboard(int attempt) {
+        if (!hasFocus()) return;
+        if (getInputMethodManager().showSoftInput(this, InputMethodManager.SHOW_IMPLICIT)) return;
+        if (attempt < 10) postDelayed(() -> showKeyboard(attempt + 1), 50);
+    }
+
+    /** Closes the keyboard if it is up; false when it was not. */
+    public boolean closeKeyboard() {
+        if (!isEnabled() || !hasFocus() || !isKeyboardShown()) return false;
+        getInputMethodManager().hideSoftInputFromWindow(getWindowToken(), 0);
+        disable();
+        return true;
+    }
+
+    private boolean isKeyboardShown() {
+        WindowInsetsCompat insets = ViewCompat.getRootWindowInsets(this);
+        return insets == null || insets.isVisible(WindowInsetsCompat.Type.ime());
     }
 
     /** Lose ability to exist, take focus and have some text being input */
