@@ -70,6 +70,9 @@ Amethyst team. Everything below the line is the upstream README.
   - `dragFadeOpacity` on the layout: while a joystick or a look button is held, the other buttons on that half of
     the screen fade to this opacity and take no touches, so a finger sliding over them presses nothing.
   - Drawer buttons honor `displayInGame` and `displayInMenu`.
+- **No Controllable workaround.** Upstream warns about a random crash for any mod jar named `controllable` and races
+  its SDL2 extraction with a delete thread. The fork leaves both out: a Controllable on GLFW, such as
+  [Controllable::Dras](https://github.com/andras-tim/Controllable), never extracts SDL2 on Android.
 - **Memory per profile.** "Memory (MB)" in the profile editor overrides the global setting for that profile.
 - **Adding a pack by hand.** "Create packwiz pack profile (URL)" in the new profile list asks for the `pack.toml` URL
   and then works like the import link.
