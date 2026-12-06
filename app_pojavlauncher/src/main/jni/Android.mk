@@ -37,6 +37,7 @@ LOCAL_SRC_FILES := \
     jvm_hooks/emui_iterator_fix_hook.c \
     jvm_hooks/java_exec_hooks.c \
     jvm_hooks/lwjgl_dlopen_hook.c \
+    jvm_hooks/gl_shader_source_hook.c \
     input_bridge_v3.c \
     jre_launcher.c \
     utils.c \

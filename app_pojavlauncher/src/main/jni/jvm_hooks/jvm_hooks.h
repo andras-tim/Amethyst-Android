@@ -9,6 +9,7 @@
 
 void installEMUIIteratorMititgation(JNIEnv *env);
 void installLwjglDlopenHook(JNIEnv *env);
+void installGlShaderSourceHook(JNIEnv *env);
 void hookExec(JNIEnv *env);
 
 #endif //POJAVLAUNCHER_JVM_HOOKS_H
